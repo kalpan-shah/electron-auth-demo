@@ -7,9 +7,13 @@ const apiService = require('./services/api-service');
 
 async function showWindow() {
     try {
+        // Checks if there is a refresh token and, if so, exchanges it for a new access token
         await authService.refreshTokens();
         createAppWindow();
     } catch (err) {
+        // If there is no refresh token, the user must be logged out
+        // and Must be redirected to the authentication process
+        // i.e. login
         createAuthWindow();
     }
 }
@@ -21,6 +25,8 @@ app.on('ready', () => {
     // Handle IPC messages from the renderer process.
     ipcMain.handle('auth:get-profile', authService.getProfile);
     ipcMain.handle('api:get-private-data', apiService.getPrivateData);
+
+    // Handle IPC messages from the renderer process.
     ipcMain.on('auth:log-out', () => {
         BrowserWindow.getAllWindows().forEach(window => window.close());
         createLogoutWindow();

@@ -6,6 +6,8 @@
 /**Dependencies */
 
 const jwtDecode = require('jwt-decode');
+// import { jwtDecode } from 'jwt-decode'; // For named export
+
 const axios = require('axios');
 const url = require('url');
 const envVariables = require('../env-variables');
@@ -44,6 +46,7 @@ function getAuthenticationURL() {
         "https://" +
         auth0Domain +
         "/authorize?" +
+        'audience=' + apiIdentifier + '&' +
         "scope=openid profile offline_access&" +
         "response_type=code&" +
         "client_id=" +
@@ -77,7 +80,7 @@ async function refreshTokens() {
             const response = await axios(refreshOptions);
 
             accessToken = response.data.access_token;
-            profile = jwtDecode(response.data.id_token);
+            profile = jwtDecode.jwtDecode(response.data.id_token);
         } catch (error) {
             await logout();
 
@@ -117,7 +120,7 @@ async function loadTokens(callbackURL) {
         const response = await axios(options);
 
         accessToken = response.data.access_token;
-        profile = jwtDecode(response.data.id_token);
+        profile = jwtDecode.jwtDecode(response.data.id_token);
         refreshToken = response.data.refresh_token;
 
         if (refreshToken) {

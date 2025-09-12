@@ -2,7 +2,7 @@ const axios = require('axios');
 const authService = require('./auth-service');
 
 /**
- * triggers an HTTP call to the API and passes the Bearer token in the headers to perform the authentication.
+ * Call the private endpoint - protected by the authentication middleware
  */
 async function getPrivateData() {
     const result = await axios.get('http://localhost:3000/private', {
